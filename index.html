@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f8f8">
+  <title>В этом году точно… · Календарь Туту на 2027 год</title>
+  <meta name="description" content="Закончи фразу «В этом году точно…» и выбери месяц поездки. Туту поможет найти билеты, а календарь покажет, что будет, если отложить поездку.">
+  <link rel="icon" href="./tutu.svg" type="image/svg+xml">
+  <link rel="preload" href="./Onweer.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./planner.css">
+  <script defer src="./story.js"></script>
+  <script defer src="./scenarios.js"></script>
+  <script defer src="./year.js"></script>
+  <script defer src="./planner.js"></script>
+  <script defer src="./calendar.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img class="brand" src="./tutu.svg" width="430" height="147" alt="Туту">
+      <time datetime="2027">2027</time>
+    </header>
+    <section id="picker" aria-labelledby="start-title">
+      <h1 id="start-title" tabindex="-1">В этом году <span>точно…</span></h1>
+      <p class="prompt" id="one">Выбери одно обещание</p>
+      <div id="list" role="group" aria-labelledby="one"></div>
+    </section>
+    <section id="reader" hidden aria-labelledby="title">
+      <h1 id="title" tabindex="-1">В этом году точно<br><span id="promise"></span></h1>
+      <div class="tools">
+        <p id="instruction">Выбери месяц поездки</p>
+        <button id="restart" class="link" hidden type="button">Выбрать другой месяц</button>
+        <button class="link planner-jump" type="button" aria-controls="trip-plan">План и цены ↓</button>
+        <button id="choose" class="link" type="button">Дать другое обещание</button>
+      </div>
+      <section id="calendar" aria-label="Выбери месяц поездки в 2027 году"></section>
+      <section id="trip-plan" aria-labelledby="plan-heading" tabindex="-1">
+        <h2 id="plan-heading">Моя поездка</h2>
+        <form id="plan-form">
+          <label>Откуда<select name="origin" required></select></label>
+          <label>Куда<select name="destination" required></select></label>
+          <label>Туда<input type="date" name="departure" min="2027-01-01" max="2027-12-31" required></label>
+          <label>Обратно <small>по желанию</small><input type="date" name="returnDate"></label>
+          <label>Пассажиры<select name="passengers" required></select></label>
+        </form>
+        <p id="plan-message" role="status"></p>
+        <div id="plan-results" hidden>
+          <div class="plan-overview">
+            <div class="plan-budget">
+              <p class="plan-label">Бюджет на билеты</p>
+              <h3 id="plan-route"></h3>
+              <p id="plan-itinerary"></p>
+              <p class="plan-total" id="plan-total"></p>
+              <p id="plan-saving"></p>
+            </div>
+            <div class="plan-coupon">
+              <p class="plan-label">Твой промокод</p>
+              <strong>Скидка 10%</strong>
+              <button id="copy-plan-code" type="button" aria-label="Скопировать промокод"><span id="plan-code"></span><span aria-hidden="true">⧉</span></button>
+              <p id="copy-feedback" role="status"></p>
+              <small>Демокод для расчёта на этой странице.</small>
+            </div>
+          </div>
+          <div class="plan-year">
+            <h3>Цены в течение года</h3>
+            <p id="plan-chart-caption"></p>
+            <div id="plan-chart" role="group" aria-label="Стоимость билетов по месяцам. Выбери месяц, чтобы пересчитать поездку."></div>
+            <p id="plan-cheapest"></p>
+          </div>
+          <div class="plan-gallery">
+            <h3 id="plan-gallery-title"></h3>
+            <div id="plan-photos"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+    <div class="sr" id="live" role="status" aria-atomic="true"></div>
+    <noscript>Включи JavaScript, чтобы выбрать месяц поездки.</noscript>
+  </main>
+  <template id="open-row">
+    <article class="entry">
+      <div class="datebox"><h2 class="date" tabindex="-1"></h2></div>
+      <div class="body">
+        <div class="scene" hidden>
+          <div class="words">
+            <p class="quote"></p>
+            <p class="narration"></p>
+          </div>
+          <div class="answers"></div>
+        </div>
+        <div class="offer">
+          <img class="photo" width="600" height="400" alt="">
+          <div class="journey">
+            <p class="route"></p>
+            <div class="details"></div>
+          </div>
+          <div class="actions"></div>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
