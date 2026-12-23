@@ -1,95 +1,130 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#cccccc">
-  <title>В этом году точно… — Туту</title>
-  <meta name="description" content="Дайте себе обещание, выберите месяц и найдите билеты на Туту.">
-  <link rel="icon" href="./tutu.svg" type="image/svg+xml">
-  <link rel="preload" href="./Onweer.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./promises/journey.webp" as="image">
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./scenarios.js"></script>
-  <script defer src="./year.js"></script>
-  <script defer src="./calendar.js"></script>
-</head>
-<body>
-  <div class="desk">
-  <main>
-    <div class="binding">
-      <img class="brand" src="./tutu.svg" width="342" height="90" alt="Туту">
-    </div>
-    <div class="paper" data-phase="choose" data-story="journey">
-      <div class="stage">
-        <section id="december" class="page" hidden aria-labelledby="final-title">
-          <h1 id="final-title" tabindex="-1">Вот и год закончился<span class="dots">…</span></h1>
-          <div class="still">
-            <img src="./promises/december.webp" width="1774" height="887" fetchpriority="low" alt="За окном уже снег. Зелёный чемодан так и остался на шкафу.">
-          </div>
-        </section>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#cccccc" />
+    <title>В этом году точно… — Туту</title>
+    <meta
+      name="description"
+      content="Дайте себе обещание, выберите месяц и найдите билеты на Туту."
+    />
+    <link rel="icon" href="./tutu.svg" type="image/svg+xml" />
+    <link rel="preload" href="./Onweer.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./promises/journey.webp" as="image" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./scenarios.js"></script>
+    <script defer src="./year.js"></script>
+    <script defer src="./calendar.js"></script>
+  </head>
+  <body>
+    <div class="desk">
+      <main>
+        <div class="binding">
+          <img class="brand" src="./tutu.svg" width="342" height="90" alt="Туту" />
+        </div>
+        <div class="paper" data-phase="choose" data-story="journey">
+          <div class="stage">
+            <section id="december" class="page" hidden aria-labelledby="final-title">
+              <h1 id="final-title" tabindex="-1">
+                Вот и год закончился<span class="dots">…</span>
+              </h1>
+              <div class="still">
+                <img
+                  src="./promises/december.webp"
+                  width="1774"
+                  height="887"
+                  fetchpriority="low"
+                  alt="За окном уже снег. Зелёный чемодан так и остался на шкафу."
+                />
+              </div>
+            </section>
 
-        <div class="page split" id="sheet">
-          <figure class="picture" aria-hidden="true">
-            <img id="portrait" src="./promises/journey.webp" alt="" fetchpriority="high">
-          </figure>
-          <div id="right">
-            <h1 id="title" tabindex="-1">В этом году <span>точно<span class="dots">…</span></span></h1>
-            <section id="picker" aria-labelledby="title">
-              <p class="prompt">Время дать себе обещание</p>
-              <div id="list" role="group" aria-label="Выберите одно обещание"></div>
-            </section>
-            <section id="reader" hidden aria-labelledby="title">
-              <p id="instruction" class="prompt" tabindex="-1">Выберите месяц поездки</p>
-              <section id="calendar" aria-label="Выберите месяц поездки"></section>
-              <footer>
-                <div id="keep" hidden>
-                  <span>Промокод</span>
-                </div>
-                <button id="choose" class="link" type="button">Дать другое обещание</button>
-              </footer>
-            </section>
-            <section id="hope" hidden aria-labelledby="hope-title">
-              <p class="prompt">Это была всего лишь репетиция.</p>
-              <h1 id="hope-title" tabindex="-1">Весь год ещё впереди.<span id="ending"></span></h1>
-              <p class="present">Дарим вам промокод, чтобы «позже» стало «сейчас».</p>
-              <div id="coupon"></div>
-              <button type="button" class="cta" id="return">Забронировать</button>
-            </section>
+            <div class="page split" id="sheet">
+              <figure class="picture" aria-hidden="true">
+                <img id="portrait" src="./promises/journey.webp" alt="" fetchpriority="high" />
+              </figure>
+              <div id="right">
+                <h1 id="title" tabindex="-1">
+                  В этом году <span>точно<span class="dots">…</span></span>
+                </h1>
+                <section id="picker" aria-labelledby="title">
+                  <p class="prompt">Время дать себе обещание</p>
+                  <div id="list" role="group" aria-label="Выберите одно обещание"></div>
+                </section>
+                <section id="reader" hidden aria-labelledby="title">
+                  <p id="instruction" class="prompt" tabindex="-1">Выберите месяц поездки</p>
+                  <section id="calendar" aria-label="Выберите месяц поездки"></section>
+                  <footer>
+                    <div id="keep" hidden>
+                      <span>Промокод</span>
+                    </div>
+                    <button id="choose" class="link" type="button">Дать другое обещание</button>
+                  </footer>
+                </section>
+                <section id="hope" hidden aria-labelledby="hope-title">
+                  <p class="prompt">Это была всего лишь репетиция.</p>
+                  <h1 id="hope-title" tabindex="-1">
+                    Весь год ещё впереди.<span id="ending"></span>
+                  </h1>
+                  <p class="present">Дарим вам промокод, чтобы «позже» стало «сейчас».</p>
+                  <div id="coupon"></div>
+                  <button type="button" class="cta" id="return">Забронировать</button>
+                </section>
+              </div>
+            </div>
+
+            <div class="scrap" hidden aria-hidden="true">
+              <div><img id="fragment" alt="" /></div>
+            </div>
+            <img class="clip" src="./clip.svg" alt="" width="100" height="92" aria-hidden="true" />
           </div>
         </div>
-
-        <div class="scrap" hidden aria-hidden="true"><div><img id="fragment" alt=""></div></div>
-        <img class="clip" src="./clip.svg" alt="" width="100" height="92" aria-hidden="true">
-      </div>
+        <div id="gift" hidden>
+          <button
+            type="button"
+            class="code"
+            aria-label="Скопировать промокод СЕЙЧАС"
+            title="Скопировать промокод"
+          >
+            <span>СЕЙЧАС</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <g class="copy-icon">
+                <rect x="8" y="8" width="12.25" height="13" rx="2.3" />
+                <path
+                  d="M4.6 15.7a2.1 2.1 0 0 1-1.25-2V5.25A2.25 2.25 0 0 1 5.6 3H14c.85 0 1.65.47 2 1.24"
+                />
+              </g>
+              <path class="copied-icon" d="m3.7 12.2 5.4 5.4L20.7 6" />
+            </svg>
+          </button>
+          <span class="copy-feedback" role="status"></span>
+        </div>
+        <div class="sr" id="live" role="status" aria-atomic="true"></div>
+        <noscript>Включите JavaScript, чтобы выбрать месяц поездки.</noscript>
+      </main>
     </div>
-    <div id="gift" hidden>
-      <button type="button" class="code" aria-label="Скопировать промокод СЕЙЧАС" title="Скопировать промокод">
-        <span>СЕЙЧАС</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <g class="copy-icon"><rect x="8" y="8" width="12.25" height="13" rx="2.3"/><path d="M4.6 15.7a2.1 2.1 0 0 1-1.25-2V5.25A2.25 2.25 0 0 1 5.6 3H14c.85 0 1.65.47 2 1.24"/></g>
-          <path class="copied-icon" d="m3.7 12.2 5.4 5.4L20.7 6"/>
-        </svg>
-      </button>
-      <span class="copy-feedback" role="status"></span>
-    </div>
-    <div class="sr" id="live" role="status" aria-atomic="true"></div>
-    <noscript>Включите JavaScript, чтобы выбрать месяц поездки.</noscript>
-  </main>
-  </div>
-  <template id="open-row">
-    <article class="offer" aria-label="Параметры поездки">
-      <p class="tip" hidden></p>
-      <div class="thumb"><img class="photo" width="600" height="400" alt=""></div>
-      <div class="journey">
-        <div class="route"></div>
-        <div class="details"></div>
-      </div>
-      <div class="actions">
-        <a class="cta" target="_blank" rel="noopener noreferrer">Забронировать билеты</a>
-        <button type="button" class="link later">Позже</button>
-      </div>
-    </article>
-  </template>
-</body>
+    <template id="open-row">
+      <article class="offer" aria-label="Параметры поездки">
+        <p class="tip" hidden></p>
+        <div class="thumb"><img class="photo" width="600" height="400" alt="" /></div>
+        <div class="journey">
+          <div class="route"></div>
+          <div class="details"></div>
+        </div>
+        <div class="actions">
+          <a class="cta" target="_blank" rel="noopener noreferrer">Забронировать билеты</a>
+          <button type="button" class="link later">Позже</button>
+        </div>
+      </article>
+    </template>
+  </body>
 </html>
