@@ -263,6 +263,10 @@ h1 span {
   transition: transform 0.28s var(--ease);
   text-wrap: balance;
 }
+#file-notice a {
+  color: var(--deep);
+  text-decoration: underline;
+}
 .keep-together {
   white-space: nowrap;
 }
