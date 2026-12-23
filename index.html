@@ -19,9 +19,7 @@
     />
     <link rel="preload" href="./assets/promises/journey.webp" as="image" />
     <link rel="stylesheet" href="./style.css" />
-    <script defer src="./scenarios.js"></script>
-    <script defer src="./year.js"></script>
-    <script defer src="./calendar.js"></script>
+    <script type="module" src="./src/app.js"></script>
   </head>
   <body>
     <div class="desk">
@@ -61,6 +59,16 @@
                 </h1>
                 <section id="picker" aria-labelledby="title">
                   <p class="prompt">Время дать себе обещание</p>
+                  <p id="file-notice" class="prompt" hidden>
+                    Браузер не запускает модули с диска. Откройте
+                    <a href="https://pakhomovtutu.github.io/hackathon_chinpokomons/"
+                      >сайт по ссылке</a
+                    >
+                    или выполните npm start.
+                  </p>
+                  <script>
+                    document.getElementById('file-notice').hidden = location.protocol !== 'file:';
+                  </script>
                   <div id="list" role="group" aria-label="Выберите одно обещание"></div>
                 </section>
                 <section id="reader" hidden aria-labelledby="title">

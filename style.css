@@ -126,31 +126,11 @@ main {
   transform-origin: 50% 0;
   background: var(--stock);
   box-shadow: 0 2px 6px #0000000a;
-  --photo-pos: center 42%;
+  /* --photo-wide и --photo-narrow задаёт app.js из data/stories.js. */
+  --photo-pos: var(--photo-wide, center 42%);
   --torn-edge:
     0 0, 3.3cqw 3.65cqw, 5.46cqw 3.6cqw, 5.91cqw 5.6cqw, 7.23cqw 3.56cqw, 10.66cqw 6.56cqw,
     10.62cqw 2.53cqw, 13.05cqw 5.47cqw, 14.93cqw 0;
-}
-.paper[data-story='mom'] {
-  --photo-pos: 53.4% 44%;
-}
-.paper[data-story='friends'] {
-  --photo-pos: 78% 39%;
-}
-.paper[data-story='whale'] {
-  --photo-pos: 43.5% 47%;
-}
-.paper[data-story='love'] {
-  --photo-pos: 40% 40%;
-}
-.paper[data-story='altai'] {
-  --photo-pos: 50% 47%;
-}
-.paper[data-story='solo'] {
-  --photo-pos: 48% 26%;
-}
-.paper[data-story='home'] {
-  --photo-pos: 23% 33%;
 }
 .stage {
   display: grid;
@@ -283,7 +263,7 @@ h1 span {
   transition: transform 0.28s var(--ease);
   text-wrap: balance;
 }
-.family-name {
+.keep-together {
   white-space: nowrap;
 }
 .option:focus-visible,
@@ -476,7 +456,7 @@ footer {
   display: block;
   object-fit: cover;
 }
-.photo.crop-mom {
+.photo.crop-edge {
   width: 123%;
   object-position: 0 50%;
 }
@@ -1205,28 +1185,13 @@ footer {
     width: 100%;
     margin-top: 8.2cqw;
   }
-  .paper[data-story='mom'] {
-    --photo-pos: 42% 31%;
+  .paper {
+    --photo-pos: var(--photo-narrow, center 35.5%);
   }
   [data-story='mom'] .picture img,
   [data-story='mom'] .scrap img {
     width: 122.7%;
     object-position: 0 29%;
-  }
-  .paper[data-story='journey'] {
-    --photo-pos: center 35.5%;
-  }
-  .paper[data-story='solo'] {
-    --photo-pos: center 13%;
-  }
-  .paper[data-story='love'] {
-    --photo-pos: 40% 24%;
-  }
-  .paper[data-story='friends'] {
-    --photo-pos: 50% 38%;
-  }
-  .paper[data-story='home'] {
-    --photo-pos: 35% 23%;
   }
 }
 @media (max-width: 405px) {

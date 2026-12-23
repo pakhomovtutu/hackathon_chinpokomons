@@ -1,17 +1,32 @@
-'use strict';
+/**
+ * Обещания. Ключ записи — это и имя фотографии в assets/promises.
+ *
+ * @typedef {object} Story
+ * @property {string} title продолжение фразы «В этом году точно…»
+ * @property {string} [keepTogether] конец title, который нельзя переносить по словам
+ * @property {string} tip «…лучший месяц, чтобы {tip}»
+ * @property {string} [otherTip] то же, если город назначения изменили
+ * @property {string} to город назначения по умолчанию
+ * @property {number} adults
+ * @property {boolean} [child]
+ * @property {string} ending
+ * @property {string} [fallbackSeason] сезон для городов без своего season
+ * @property {{wide: string, narrow?: string}} photoPosition кадрирование: десктоп и мобильный
+ * @property {boolean} [cropEdge] обрезать правый край фото в миниатюре
+ * @property {Record<number, string>} reasons отговорки по месяцам, 1–12
+ */
 
-const months =
-  'Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' ');
-
-// Only these beats interrupt the rhythm of the calendar. Month keys start at 1.
-const stories = {
+/** @type {Record<string, Story>} */
+export const stories = {
   mom: {
     tip: 'продлить маме лето',
     otherTip: 'подарить маме время вдвоём',
     title: 'свожу маму на море',
     to: 'Сочи',
     adults: 2,
-    ending: 'И мамино «Смотри, море!»',
+    ending: 'И\u00a0мамино «Смотри,\u00a0море!»',
+    photoPosition: { wide: '53.4% 44%', narrow: '42% 31%' },
+    cropEdge: true,
     reasons: {
       1: 'На море холодно',
       3: 'Сейчас денег нет',
@@ -25,7 +40,8 @@ const stories = {
     title: 'выберусь с друзьями',
     to: 'Санкт-Петербург',
     adults: 4,
-    ending: 'И новое фото для вашего общего чата.',
+    ending: 'И\u00a0новое фото для\u00a0вашего общего\u00a0чата.',
+    photoPosition: { wide: '78% 39%', narrow: '50% 38%' },
     reasons: {
       1: 'Все разъехались',
       4: 'Не сошлись даты',
@@ -41,7 +57,8 @@ const stories = {
     to: 'Мурманск',
     adults: 1,
     child: true,
-    ending: 'И первое «Смотри, кит!»',
+    ending: 'И\u00a0первое «Смотри,\u00a0кит!»',
+    photoPosition: { wide: '43.5% 47%' },
     reasons: {
       1: 'Пока холодно',
       3: 'Снова простуда',
@@ -55,7 +72,8 @@ const stories = {
     title: 'уедем куда-нибудь вдвоём',
     to: 'Ярославль',
     adults: 2,
-    ending: 'И утро вдвоём без будильника.',
+    ending: 'И\u00a0утро вдвоём без\u00a0будильника.',
+    photoPosition: { wide: '40% 40%', narrow: '40% 24%' },
     reasons: {
       2: 'Опять дедлайн',
       4: 'Сначала ремонт',
@@ -70,7 +88,8 @@ const stories = {
     title: 'доберусь до Алтая',
     to: 'Горно-Алтайск',
     adults: 1,
-    ending: 'И первое фото Алтая, которое сделаете вы.',
+    ending: 'И\u00a0первое фото Алтая, которое сделаете\u00a0вы.',
+    photoPosition: { wide: '50% 47%' },
     reasons: {
       1: 'Слишком морозно',
       4: 'Пусть сойдёт снег',
@@ -84,7 +103,8 @@ const stories = {
     title: 'впервые поеду один',
     to: 'Казань',
     adults: 1,
-    ending: 'И целый город в вашем ритме.',
+    ending: 'И\u00a0целый город в\u00a0вашем ритме.',
+    photoPosition: { wide: '48% 26%', narrow: 'center 13%' },
     reasons: {
       1: 'Одному страшновато',
       3: 'Ещё не решил куда',
@@ -96,9 +116,12 @@ const stories = {
   home: {
     tip: 'обнять обоих прямо с порога',
     title: 'наконец навещу бабушку и дедушку',
+    keepTogether: 'бабушку и дедушку',
     to: 'Тула',
     adults: 1,
-    ending: 'И бабушкино «Дед, открывай!»',
+    ending: 'И\u00a0бабушкино «Дед,\u00a0открывай!»',
+    fallbackSeason: 'visits',
+    photoPosition: { wide: '23% 33%', narrow: '35% 23%' },
     reasons: {
       1: 'Только созвонились',
       3: 'На работе завал',
