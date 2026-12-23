@@ -218,7 +218,9 @@ function makeOffer() {
     const thumbnail = previews[plan.to];
     // Use the personal photograph for routes with no dedicated landscape.
     photo.classList.toggle('crop-mom', !thumbnail && id === 'mom');
-    photo.src = thumbnail ? './' + thumbnail + '.jpg' : './promises/' + id + '.webp';
+    photo.src = thumbnail
+      ? './assets/routes/' + thumbnail + '.jpg'
+      : './assets/promises/' + id + '.webp';
     const url = ticketLink(plan);
     if (url) ticket.href = url;
     else ticket.removeAttribute('href');
@@ -422,7 +424,7 @@ function present(next, keyboard = false) {
   picker.hidden = !!plan;
   reader.hidden = !plan;
   paper.dataset.story = plan?.id || 'journey';
-  portrait.src = './promises/' + paper.dataset.story + '.webp';
+  portrait.src = './assets/promises/' + paper.dataset.story + '.webp';
   if (!plan) {
     active = null;
     calendar.replaceChildren();
